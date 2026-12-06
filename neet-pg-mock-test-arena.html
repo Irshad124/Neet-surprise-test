@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEET-PG Mock Test Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --ink:#1b1740;--muted:#6b6a8a;--bg:#f4f1ff;--card:#fff;
+  --p1:#7c3aed;--p2:#ec4899;--p3:#f59e0b;--p4:#06b6d4;--ok:#16a34a;--bad:#ef4444;--mark:#7e3fb8;--nv:#cfd3df;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.screen{display:none;min-height:100vh}.screen.on{display:block}
+.grad{background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f59e0b);color:#fff}
+.btn{padding:12px 22px;border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0003}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.b-main{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}
+.b-green{background:var(--ok);color:#fff}.b-purple{background:var(--mark);color:#fff}
+.b-light{background:#e9e5ff;color:var(--p1)}.b-red{background:var(--bad);color:#fff}
+
+/* HOME */
+#home{background:radial-gradient(circle at 20% 10%,#c4b5fd 0,transparent 40%),radial-gradient(circle at 85% 20%,#fbcfe8 0,transparent 40%),radial-gradient(circle at 50% 100%,#fde68a 0,transparent 45%),var(--bg);overflow:hidden;position:relative}
+.float{position:absolute;font-size:42px;opacity:.5;animation:fl 7s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-26px) rotate(12deg)}}
+.wrap{max-width:1050px;margin:0 auto;padding:28px 20px;position:relative}
+.logo{font-weight:900;font-size:22px;display:flex;gap:10px;align-items:center}
+.logo span{background:linear-gradient(90deg,var(--p1),var(--p2));-webkit-background-clip:text;color:transparent}
+.hero{text-align:center;padding:44px 0 20px}
+.hero h1{font-size:clamp(34px,6vw,64px);margin:0;line-height:1.05;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3));-webkit-background-clip:text;color:transparent}
+.quote{margin:22px auto 6px;max-width:680px;font-size:20px;min-height:62px;font-weight:600;color:#4c1d95;transition:opacity .4s}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.pill{background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;box-shadow:0 4px 14px #7c3aed22;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:26px 0}
+.mode{background:#fff;border-radius:20px;padding:22px;cursor:pointer;border:3px solid transparent;box-shadow:0 8px 28px #7c3aed1f;transition:.2s;text-align:left}
+.mode:hover{transform:translateY(-6px) rotate(-.5deg)}
+.mode.sel{border-color:var(--p2);background:linear-gradient(#fff,#fff0f8)}
+.mode .em{font-size:38px}.mode h3{margin:6px 0 4px}.mode p{margin:0;color:var(--muted);font-size:14px}
+.name-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.name-row input{padding:13px 16px;border-radius:12px;border:2px solid #ddd6fe;font-size:16px;min-width:260px;outline:0}
+.name-row input:focus{border-color:var(--p1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:34px}
+.stat{border-radius:18px;padding:18px;color:#fff;text-align:center}
+.stat b{font-size:30px;display:block}
+.s1{background:linear-gradient(135deg,#7c3aed,#a78bfa)}.s2{background:linear-gradient(135deg,#ec4899,#f9a8d4)}
+.s3{background:linear-gradient(135deg,#f59e0b,#fcd34d)}.s4{background:linear-gradient(135deg,#06b6d4,#67e8f9)}
+
+/* INSTRUCTIONS */
+.panel{background:#fff;border-radius:20px;box-shadow:0 10px 36px #7c3aed22;padding:28px;margin-top:20px}
+.panel h2{margin-top:0}
+.panel ol li,.panel ul li{margin:8px 0;line-height:1.5}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:14px 0}
+.lg{display:flex;align-items:center;gap:10px}
+.qb{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;border-radius:6px;position:relative;flex:none}
+.nv{background:var(--nv);color:#333}.na{background:var(--bad);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);padding-bottom:4px}
+.an{background:var(--ok);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%);padding-top:4px}
+.mk{background:var(--mark);border-radius:50%}
+.am{background:var(--mark);border-radius:50%}
+.am::after{content:"✓";position:absolute;right:-3px;bottom:-3px;background:var(--ok);width:15px;height:15px;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center;border:1px solid #fff}
+.cur{outline:3px solid var(--p3);outline-offset:2px}
+.decl{background:#fff7ed;border:2px dashed var(--p3);border-radius:14px;padding:14px;margin:18px 0}
+
+/* TEST */
+#test{background:#eef0f7}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;color:#fff;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.topbar .t{font-weight:800}
+.timer{background:#0003;padding:8px 18px;border-radius:99px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer.low{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.prog{height:7px;background:#ffffff40}.prog i{display:block;height:100%;background:#fde047;width:0;transition:width .4s}
+.secbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0}
+.sc{padding:7px 16px;border-radius:99px;background:#fff;color:var(--muted);font-weight:700;font-size:13px;box-shadow:0 2px 8px #1b17401a}
+.sc.act{background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff}.sc.done{background:#dcfce7;color:var(--ok)}
+.layout{display:grid;grid-template-columns:1fr 310px;gap:16px;padding:16px;max-width:1300px;margin:0 auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.qcard{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px #1b174014;min-height:430px;display:flex;flex-direction:column}
+.qhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid #eee;padding-bottom:10px;margin-bottom:14px}
+.qnum{font-weight:800;font-size:18px;color:var(--p1)}
+.tag{background:#ede9fe;color:var(--p1);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.marks{font-size:13px;color:var(--muted);font-weight:600}
+.qtext{font-size:19px;line-height:1.55;margin-bottom:18px;font-weight:500}
+.opt{display:flex;align-items:center;gap:14px;padding:13px 16px;border:2px solid #e5e7eb;border-radius:12px;margin:9px 0;cursor:pointer;transition:.15s;background:#fff;width:100%;text-align:left;font-size:17px}
+.opt:hover{border-color:var(--p2);transform:translateX(5px);background:#fff5fa}
+.opt .l{width:32px;height:32px;border-radius:50%;background:#ede9fe;color:var(--p1);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.opt.pick{border-color:var(--p1);background:linear-gradient(90deg,#f3eeff,#fff0f8)}
+.opt.pick .l{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
+.actions{margin-top:auto;padding-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 24px #1b174014}
+.cand{display:flex;gap:12px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+.counts div{display:flex;gap:7px;align-items:center}
+.counts .qb{width:28px;height:28px;font-size:12px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:320px;overflow:auto;padding:4px}
+.palette .qb{width:100%;height:38px;cursor:pointer;transition:transform .12s}
+.palette .qb:hover{transform:scale(1.12)}
+.submit{width:100%;padding:14px;font-size:17px}
+.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-140px);background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;padding:12px 26px;border-radius:99px;font-weight:800;box-shadow:0 10px 30px #0004;transition:transform .5s cubic-bezier(.2,1.4,.4,1);z-index:30;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#1b1740aa;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:22px;padding:26px;max-width:480px;width:100%;animation:pop .3s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.sumgrid div{background:#f5f3ff;border-radius:10px;padding:10px;text-align:center}.sumgrid b{display:block;font-size:22px}
+
+/* RESULT */
+#result{background:var(--bg)}
+.rhero{text-align:center;padding:44px 20px 70px}
+.rhero h1{font-size:clamp(28px,5vw,48px);margin:8px 0}
+.score{font-size:clamp(56px,11vw,110px);font-weight:900;line-height:1}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:1000px;margin:-44px auto 0;padding:0 20px}
+.rc{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 10px 30px #7c3aed26}
+.rc b{font-size:30px;display:block}
+.bar{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.bar span:first-child{width:150px;font-weight:600}
+.bar .tr{flex:1;height:16px;background:#ede9fe;border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s}
+.rv{border:2px solid #eee;border-radius:14px;padding:16px;margin:14px 0}
+.rv.c{border-color:#86efac;background:#f0fdf4}.rv.w{border-color:#fca5a5;background:#fef2f2}.rv.u{border-color:#fcd34d;background:#fffbeb}
+.rv .ex{background:#fff;border-left:5px solid var(--p1);padding:10px 14px;margin-top:10px;border-radius:8px;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters button{background:#ede9fe;color:var(--p1);padding:8px 16px;border-radius:99px;font-weight:700}
+.filters button.on{background:var(--p1);color:#fff}
+.ro{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;margin:6px 0;background:#fff;border:2px solid #eee}
+.ro .l{width:26px;height:26px;border-radius:50%;background:#ede9fe;color:var(--p1);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.ro.right{border-color:#22c55e;background:#dcfce7}.ro.right .l{background:#16a34a;color:#fff}
+.ro.wrong{border-color:#f87171;background:#fee2e2}.ro.wrong .l{background:#ef4444;color:#fff}
+.tag.lv-Easy{background:#dcfce7;color:#15803d}.tag.lv-Medium{background:#fef3c7;color:#b45309}.tag.lv-Hard{background:#fee2e2;color:#b91c1c}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ================= VISUAL POLISH LAYER ================= */
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+:root{--r:18px;--shadow:0 10px 34px rgba(124,58,237,.16);--shadow-lg:0 18px 50px rgba(124,58,237,.26)}
+html{scroll-behavior:smooth}
+body,button,input{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+::selection{background:#ec4899;color:#fff}
+:focus-visible{outline:3px solid var(--p3);outline-offset:3px;border-radius:10px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--p1),var(--p2));border-radius:99px}
+::-webkit-scrollbar-track{background:#ede9fe}
+
+/* entrance animation */
+.screen.on>*,.screen.on .wrap>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.screen.on .wrap>*:nth-child(2){animation-delay:.08s}.screen.on .wrap>*:nth-child(3){animation-delay:.16s}
+.screen.on .wrap>*:nth-child(4){animation-delay:.24s}.screen.on .wrap>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* buttons: gloss + press */
+.btn{position:relative;overflow:hidden;border-radius:14px;letter-spacing:.2px;box-shadow:0 6px 16px rgba(27,23,64,.14)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn:active{transform:translateY(0) scale(.97)}
+.b-main{background:linear-gradient(90deg,#7c3aed,#c026d3 50%,#ec4899);background-size:200% 100%;transition:background-position .5s,transform .15s,box-shadow .15s}
+.b-main:hover{background-position:100% 0;box-shadow:0 12px 28px rgba(192,38,211,.45)}
+.b-green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.b-purple{background:linear-gradient(90deg,#6d28d9,#a855f7)}
+.b-red{background:linear-gradient(90deg,#dc2626,#f43f5e)}
+
+/* HOME */
+#home{background:linear-gradient(120deg,#ede9fe,#fdf2f8,#fffbeb,#ecfeff);background-size:300% 300%;animation:bgmove 18s ease infinite}
+@keyframes bgmove{50%{background-position:100% 50%}}
+#home::before,#home::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+#home::before{width:420px;height:420px;background:#a78bfa;left:-120px;top:-100px;animation:blob 14s ease-in-out infinite}
+#home::after{width:380px;height:380px;background:#f9a8d4;right:-100px;bottom:-80px;animation:blob 16s ease-in-out infinite reverse}
+@keyframes blob{50%{transform:translate(60px,50px) scale(1.15)}}
+.logo{font-size:24px}.logo>span{letter-spacing:-.5px}
+.hero h1{letter-spacing:-1.5px}
+.hero h1 em{background-image:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b,#7c3aed);background-size:300% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.quote{background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;padding:16px 22px;box-shadow:var(--shadow)}
+.pill{border:1px solid #ede9fe;backdrop-filter:blur(6px);transition:transform .2s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.mode{position:relative;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-family:inherit}
+.mode::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b)}
+.mode .em{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#ede9fe,#fce7f3);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:8px;transition:transform .3s}
+.mode:hover .em{transform:rotate(-8deg) scale(1.12)}
+.mode.sel{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.mode.sel::after{content:"✓";position:absolute;right:14px;top:18px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;animation:pop .35s}
+.name-row input{border-radius:14px;box-shadow:0 4px 14px rgba(124,58,237,.12);background:rgba(255,255,255,.9);transition:box-shadow .2s,border-color .2s}
+.name-row input:focus{box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.stat{position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s}
+.stat:hover{transform:translateY(-5px) scale(1.03)}
+.stat::after{content:"";position:absolute;right:-24px;top:-24px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.22)}
+.stat b{font-weight:900}
+
+/* INSTRUCTIONS */
+.panel{border-radius:24px;border:1px solid #f0ebff;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:var(--shadow)}
+.panel h2{font-weight:800;letter-spacing:-.3px}
+.panel ol{padding-left:22px}.panel ol li::marker{color:var(--p2);font-weight:800}
+.decl{background:linear-gradient(135deg,#fff7ed,#fdf2f8);border-radius:16px}
+.decl label{cursor:pointer;font-weight:500}.decl input{width:18px;height:18px;accent-color:var(--p1);vertical-align:-3px;margin-right:6px}
+.legend{background:#faf8ff;border-radius:16px;padding:14px}
+
+/* TEST */
+#test{background:linear-gradient(180deg,#ede9fe 0,#f5f3ff 260px,#eef0f7 100%)}
+.topbar{box-shadow:0 6px 24px rgba(124,58,237,.35);backdrop-filter:blur(6px)}
+.timer{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);box-shadow:inset 0 0 12px rgba(255,255,255,.15)}
+.timer.low{background:var(--bad);border-color:#fecaca;box-shadow:0 0 0 6px rgba(239,68,68,.25)}
+.prog i{background:linear-gradient(90deg,#fde047,#fb923c,#f43f5e);box-shadow:0 0 10px rgba(251,146,60,.8)}
+.sc{transition:.3s}.sc.act{box-shadow:0 6px 18px rgba(124,58,237,.4);transform:scale(1.06)}
+.qcard{position:relative;border-radius:22px;padding:26px 28px;overflow:hidden;box-shadow:var(--shadow)}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--p1),var(--p2),var(--p3))}
+.qtext{font-weight:500;line-height:1.65}
+.opt{border-radius:14px;border-width:2px;box-shadow:0 2px 6px rgba(27,23,64,.04);animation:up .4s both}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+.opt:hover{box-shadow:0 8px 20px rgba(236,72,153,.18)}
+.opt.pick{box-shadow:0 8px 24px rgba(124,58,237,.28);transform:translateX(6px)}
+.opt.pick .l{animation:pop .3s}
+.box{border-radius:20px;border:1px solid #f0ebff}
+.avatar{box-shadow:0 6px 16px rgba(236,72,153,.4)}
+.palette .qb{border-radius:8px}
+.palette .qb.cur{animation:pulse 1.4s infinite}
+.submit{border-radius:16px}
+.toast{box-shadow:0 14px 34px rgba(236,72,153,.45)}
+.mbox{border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.sumgrid div{background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border-radius:14px}
+
+/* RESULT */
+.rhero{position:relative;overflow:hidden;padding-bottom:90px;background:linear-gradient(135deg,#6d28d9,#c026d3 45%,#f59e0b);background-size:200% 200%;animation:bgmove 12s ease infinite}
+.rhero::before,.rhero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.1)}
+.rhero::before{left:-90px;top:-90px}.rhero::after{right:-70px;bottom:-110px;width:380px;height:380px}
+.rhero>*{position:relative;z-index:1}
+.ring{--p:0;width:clamp(190px,34vw,240px);aspect-ratio:1;margin:18px auto 6px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#fde047 calc(var(--p)*1%),rgba(255,255,255,.25) 0);transition:--p 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 8px rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.25)}
+.ringin{width:84%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#4c1d95,#86198f);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .score{font-size:clamp(46px,9vw,72px);text-shadow:0 4px 18px rgba(0,0,0,.35)}
+#rOf{font-weight:600;opacity:.85}
+.rc{border-radius:20px;transition:transform .25s;border:1px solid #f0ebff}
+.rc:hover{transform:translateY(-6px)}
+.bar .tr{height:18px;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.bar .tr i{background-image:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%);background-size:20px 20px;animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:20px 0}}
+.filters button{transition:.2s;border:2px solid transparent}
+.filters button:hover{border-color:var(--p2);transform:translateY(-2px)}
+.filters button.on{background:linear-gradient(90deg,var(--p1),var(--p2));box-shadow:0 6px 16px rgba(124,58,237,.35)}
+.rv{border-radius:18px;animation:up .4s both;transition:transform .2s,box-shadow .2s}
+.rv:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.rv .ex{border-radius:12px;background:linear-gradient(90deg,#faf5ff,#fff)}
+.ro{border-radius:12px;transition:transform .15s}.ro:hover{transform:translateX(4px)}
+.tag{letter-spacing:.2px}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .wrap{padding:18px 14px}
+  .hero{padding-top:26px}
+  .actions .btn{flex:1 1 46%;padding:12px 10px;font-size:14px}
+  #saveNext{margin-left:0!important}
+  .qcard{padding:20px 18px}.qtext{font-size:17px}.opt{font-size:15.5px;padding:12px}
+  .palette{grid-template-columns:repeat(6,1fr)}
+  .bar span:first-child{width:96px}.name-row input{min-width:0;width:100%}
+  .topbar .t{font-size:14px}.timer{font-size:18px;padding:6px 14px}
+  .float{display:none}
+}
+/* ===== TRANSITIONS & SOUND BUTTON ===== */
+.mute{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;font-size:22px;background:#fff;box-shadow:0 8px 24px rgba(124,58,237,.35);transition:transform .2s,box-shadow .2s}
+.mute:hover{transform:scale(1.12) rotate(-8deg)}.mute:active{transform:scale(.92)}
+/* screen change: old screen leaves, new one glides in */
+.screen.on{animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(30px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.screen.leave.on{animation:scrOut .23s ease-in forwards;pointer-events:none}
+.screen.leave.on>*,.screen.leave.on .wrap>*{animation:none}
+@keyframes scrOut{to{opacity:0;transform:translateY(-18px) scale(.985);filter:blur(5px)}}
+/* question change: slide in the direction of travel; options do not replay on every pick */
+.opt{animation:none}
+.qcard.nx .qhead,.qcard.nx .qtext{animation:qNext .42s cubic-bezier(.2,.8,.2,1) both}
+.qcard.pv .qhead,.qcard.pv .qtext{animation:qPrev .42s cubic-bezier(.2,.8,.2,1) both}
+.qcard.nx .opt{animation:optNext .45s cubic-bezier(.2,.8,.2,1) both}
+.qcard.pv .opt{animation:optPrev .45s cubic-bezier(.2,.8,.2,1) both}
+.qcard .opt:nth-child(2){animation-delay:.05s}.qcard .opt:nth-child(3){animation-delay:.1s}.qcard .opt:nth-child(4){animation-delay:.15s}
+@keyframes qNext{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes qPrev{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes optNext{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes optPrev{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+.qb{transition:background .3s,transform .12s,opacity .3s}
+.modal{opacity:0;pointer-events:none;transition:opacity .25s}.modal.on{opacity:1;pointer-events:auto}
+.opt{transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.topbar,.actions,#confetti{display:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<button class="mute" id="mute" aria-label="Turn sound on or off" title="Sound on/off">🔊</button>
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <span class="float" style="left:6%;top:18%">🩺</span><span class="float" style="right:8%;top:12%;animation-delay:1s">🧬</span>
+  <span class="float" style="left:12%;top:68%;animation-delay:2s">💊</span><span class="float" style="right:10%;top:62%;animation-delay:3s">🫀</span>
+  <span class="float" style="left:48%;top:4%;animation-delay:1.5s">⭐</span>
+  <div class="wrap">
+    <div class="logo">🎓 <span>NEET-PG Mock Arena</span></div>
+    <div class="hero">
+      <h1>Your <em>MD / MS</em> seat<br>starts with <em>this</em> test.</h1>
+      <div class="quote" id="quote"></div>
+      <div class="pills"><span class="pill">🖥️ Computer-based test layout</span><span class="pill">⏱️ 5 timed sections</span><span class="pill">🎚️ Easy · Medium · Hard</span><span class="pill">💡 Explanations after the test</span><span class="pill">✅ +4 correct</span><span class="pill">❌ −1 wrong</span><span class="pill">⭕ 0 unanswered</span></div>
+    </div>
+    <h2 style="text-align:center;margin:10px 0 0">Choose your battle</h2>
+    <div class="cards" id="modes"></div>
+    <div class="name-row">
+      <input id="cname" placeholder="Enter your name, future specialist" maxlength="40">
+      <button class="btn b-main" id="startBtn">Read Instructions →</button>
+    </div>
+    <div class="stats">
+      <div class="stat s1"><b>60</b>Questions in the full paper</div>
+      <div class="stat s2"><b>70 min</b>5 sections × 14 min</div>
+      <div class="stat s3"><b>240</b>Maximum marks</div>
+      <div class="stat s4"><b>3</b>ENT · Micro · Psychiatry</div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:26px">Practice tool with original sample questions. Not affiliated with NBEMS. Always verify facts against standard textbooks.</p>
+  </div>
+</section>
+
+<!-- INSTRUCTIONS -->
+<section class="screen" id="instr">
+  <div class="topbar grad"><div class="t">📋 General Instructions</div><div id="icand"></div></div>
+  <div class="wrap">
+    <div class="panel">
+      <h2>Please read the instructions carefully</h2>
+      <ol>
+        <li>Total duration: <b id="iDur"></b> for <b id="iQ"></b> questions, split into <b>5 timed sections</b> of <b id="iSec"></b> each. The clock on top shows the time left <b>in the current section</b>.</li>
+        <li>When a section's time ends (or you submit it), the next section opens automatically. <b>You cannot go back to a finished section.</b> The test ends when Section 5 ends.</li>
+        <li>Every question is multiple choice with <b>four options and one best answer</b>.</li>
+        <li><b>Marking:</b> +4 for a correct answer, <b>−1 for a wrong answer</b>, 0 if unanswered or only marked for review.</li>
+        <li>Pick an option, then press <b>Save &amp; Next</b> to record it. Answers saved with <b>Mark for Review &amp; Next</b> are counted for evaluation.</li>
+        <li>Use <b>Clear Response</b> to remove your answer. Jump to any question of the current section from the palette on the right.</li>
+        <li>Keyboard: <b>A–D</b> or <b>1–4</b> choose an option, <b>←</b> / <b>→</b> move between questions.</li>
+      </ol>
+      <h3>Question palette symbols</h3>
+      <div class="legend">
+        <div class="lg"><span class="qb nv">1</span> Not visited</div>
+        <div class="lg"><span class="qb na">2</span> Not answered</div>
+        <div class="lg"><span class="qb an">3</span> Answered</div>
+        <div class="lg"><span class="qb mk">4</span> Marked for review (no answer)</div>
+        <div class="lg"><span class="qb am">5</span> Answered &amp; marked for review</div>
+      </div>
+      <div class="decl"><label><input type="checkbox" id="agree"> I have read and understood the instructions. I will not use unfair means, and I'm ready to give my best. 💪</label></div>
+      <button class="btn b-light" id="backBtn">← Back</button>
+      <button class="btn b-main" id="beginBtn" disabled>I'm Ready, Begin Test 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section class="screen" id="test">
+  <div class="topbar grad">
+    <div class="t">🎓 NEET-PG Mock · <span id="tcand"></span></div>
+    <div class="timer" id="timer">00:00:00</div>
+  </div>
+  <div class="prog" style="position:sticky;top:57px;z-index:5"><i id="prog"></i></div>
+  <div class="secbar" id="secbar"></div>
+  <div class="layout">
+    <div class="qcard">
+      <div class="qhead"><span class="qnum" id="qnum"></span><span class="tag" id="qsub"></span><span class="marks">+4 / −1</span></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <div class="actions">
+        <button class="btn b-light" id="prev">← Previous</button>
+        <button class="btn b-purple" id="markNext">Mark for Review &amp; Next</button>
+        <button class="btn b-light" id="clear">Clear Response</button>
+        <button class="btn b-green" id="saveNext" style="margin-left:auto">Save &amp; Next →</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="box cand"><div class="avatar" id="av">A</div><div><b id="sname"></b><div style="font-size:12px;color:var(--muted)">Candidate</div></div></div>
+      <div class="box counts" id="counts"></div>
+      <div class="box"><b>Question Palette</b><div class="palette" id="palette" style="margin-top:10px"></div></div>
+      <button class="btn b-red submit" id="submitBtn">Submit Section</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="mbox">
+  <h2 style="margin-top:0" id="mtitle">Submit?</h2>
+  <div class="sumgrid" id="sumgrid"></div>
+  <p id="sumwarn" style="color:var(--muted)"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn b-light" id="mcancel">Keep Going</button><button class="btn b-red" id="mok">Yes, Submit</button></div>
+</div></div>
+
+<!-- RESULT -->
+<section class="screen" id="result">
+  <div class="rhero grad">
+    <div style="font-size:64px" id="rEmoji">🏆</div>
+    <h1 id="rTitle"></h1>
+    <div class="ring" id="ring"><div class="ringin"><div class="score" id="rScore"></div><div id="rOf"></div></div></div>
+    <p style="max-width:640px;margin:16px auto 0;font-size:18px" id="rMsg"></p>
+  </div>
+  <div class="rgrid" id="rcards"></div>
+  <div class="wrap">
+    <div class="panel"><h2>🎚️ Performance by difficulty</h2><div id="lvl"></div></div>
+    <div class="panel"><h2>📊 Subject-wise performance</h2><div id="subj"></div><p id="insight" style="font-weight:600;color:var(--p1)"></p></div>
+    <div class="panel"><h2>🔍 Answers &amp; explanations</h2>
+      <div class="filters" id="filters"></div><div class="filters" id="filters2"></div><div id="review"></div>
+      <button class="btn b-main" onclick="location.reload()">🔁 Take Another Test</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ================= QUESTION BANK =================
+ Format: [subject, question, CORRECT answer, wrong, wrong, wrong, explanation]
+ Options are shuffled every attempt. Add rows to grow the bank (multiples of 5 are used). */
+const BANK=[
+/* ============ ENT ============ */
+["ENT","Easy","A 14-year-old boy has recurrent nosebleeds from the anterior part of the nasal septum. The commonest site of bleeding is:","Little's area (Kiesselbach's plexus)","Woodruff's plexus","Posterior ethmoidal artery territory","Posterior end of the inferior turbinate","Little's area is where the anterior ethmoidal, sphenopalatine, greater palatine and superior labial arteries anastomose. Woodruff's plexus is the usual site of posterior epistaxis in adults."],
+["ENT","Easy","A patient has right-sided conductive hearing loss. With a 512 Hz tuning fork placed on the forehead (Weber test), the sound will lateralise to:","The right (affected) ear","The left (normal) ear","The midline","It varies with each test","In conductive loss the affected ear is masked from room noise and bone conduction is relatively better, so Weber lateralises to the diseased ear. In sensorineural loss it lateralises to the better ear."],
+["ENT","Easy","The most common bacterial cause of acute otitis media in children is:","Streptococcus pneumoniae","Pseudomonas aeruginosa","Staphylococcus aureus","Klebsiella pneumoniae","Streptococcus pneumoniae is the leading cause, followed by non-typeable Haemophilus influenzae and Moraxella catarrhalis."],
+["ENT","Easy","The cricothyroid muscle, which tenses the vocal cords, is supplied by:","External laryngeal nerve","Recurrent laryngeal nerve","Internal laryngeal nerve","Glossopharyngeal nerve","The external branch of the superior laryngeal nerve supplies cricothyroid. All other intrinsic laryngeal muscles are supplied by the recurrent laryngeal nerve. The internal branch is sensory above the cords."],
+["ENT","Easy","For an elective tracheostomy, the tracheal opening is usually made at the level of the:","2nd to 3rd tracheal rings","1st tracheal ring","4th to 5th tracheal rings","Cricoid cartilage","The 2nd–3rd ring is the standard site. Going higher risks subglottic stenosis and cricoid injury, and going lower risks damage to the great vessels and a tube that sits too deep."],
+["ENT","Easy","A 40-year-old man has unilateral serous otitis media, a painless upper cervical lymph node and raised EBV VCA-IgA titres. The usual site of the primary tumour is:","Fossa of Rosenmüller","Torus tubarius","Adenoid pad","Anterior lip of Eustachian tube orifice","Nasopharyngeal carcinoma most often arises from the fossa of Rosenmüller (pharyngeal recess), and tumour blocking the Eustachian tube causes middle ear effusion."],
+["ENT","Easy","Which type of chronic suppurative otitis media is considered 'safe'?","Tubotympanic type with a central perforation","Atticoantral type with attic perforation","Marginal perforation with cholesteatoma","Attic retraction pocket with granulations","Tubotympanic (mucosal) disease with a central perforation carries a low risk of complications. Atticoantral (squamosal) disease with cholesteatoma is 'unsafe'."],
+["ENT","Medium","The commonest single causative organism of peritonsillar abscess (quinsy) is:","Group A beta-haemolytic Streptococcus","Staphylococcus aureus","Haemophilus influenzae","Candida albicans","Quinsy is usually polymicrobial with anaerobes, but Streptococcus pyogenes is the commonest isolate. Treatment is drainage or aspiration plus antibiotics."],
+["ENT","Medium","A 15-year-old boy has recurrent profuse unilateral epistaxis and progressive nasal obstruction. CT shows a mass at the sphenopalatine foramen with forward bowing of the posterior wall of the maxillary sinus. This sign is called:","Holman–Miller sign","Hitselberger sign","Hennebert sign","Furstenberg sign","Holman–Miller sign suggests juvenile nasopharyngeal angiofibroma. Biopsy is avoided because of the risk of torrential bleeding. Contrast CT and angiography guide treatment, which is surgical."],
+["ENT","Medium","A woman has episodic vertigo lasting hours, tinnitus, aural fullness and fluctuating low-frequency sensorineural hearing loss. The underlying pathology is:","Endolymphatic hydrops","Perilymph fistula","Vestibular schwannoma","Displaced otoconia in the posterior canal","This is Ménière's disease, with distension of the endolymphatic system. Otoconia displacement causes BPPV, with seconds-long positional vertigo."],
+["ENT","Medium","A patient has scanty, foul-smelling ear discharge, an attic retraction pocket with white keratin debris, and conductive deafness. The treatment of choice is:","Mastoid surgery (mastoidectomy) to remove the disease","Topical antibiotic ear drops alone","Myringoplasty alone","Grommet insertion","This is cholesteatoma, a destructive lesion. It needs surgical eradication by mastoidectomy (canal wall up or down), since drops will not cure it."],
+["ENT","Medium","A 28-year-old woman has progressive bilateral conductive deafness, a normal tympanic membrane with a pink flush (Schwartze sign) and hears better in noise (paracusis willisii). A characteristic dip on the bone conduction audiogram is at:","2000 Hz (Carhart notch)","500 Hz","4000 Hz","8000 Hz","Otosclerosis causes a Carhart notch at 2 kHz, an artefact of stapes fixation that disappears after stapedotomy."],
+["ENT","Medium","A 3-week-old infant has inspiratory stridor that is worse on crying and when supine, and better when prone. The most likely diagnosis is:","Laryngomalacia","Subglottic stenosis","Bilateral vocal cord palsy","Laryngeal web","Laryngomalacia is the commonest cause of congenital stridor, due to an omega-shaped epiglottis and floppy supraglottis. It usually resolves by 12–18 months."],
+["ENT","Medium","A farmer who bathes in stagnant ponds has a friable, strawberry-like bleeding nasal polyp studded with white dots. The treatment of choice is:","Wide surgical excision with cauterisation of the base","Oral itraconazole alone","Intravenous amphotericin B","External beam radiotherapy","This is rhinosporidiosis (Rhinosporidium seeberi). Surgery with cautery is the treatment. Dapsone is used as an adjunct to reduce recurrence."],
+["ENT","Hard","A patient has right facial palsy with loss of taste on the anterior two-thirds of the tongue and hyperacusis, but normal tear secretion. The lesion lies:","Between the greater petrosal nerve and the nerve to stapedius","Below the origin of the chorda tympani","At the geniculate ganglion","In the cerebellopontine angle","Order along the nerve: greater petrosal (tears), then nerve to stapedius (hyperacusis), then chorda tympani (taste). Tears are spared, so the lesion is distal to the greater petrosal nerve. Hyperacusis and taste loss place it proximal to the chorda tympani."],
+["ENT","Hard","Conductive hearing loss, ipsilateral facial pain in the trigeminal territory and immobility of the ipsilateral soft palate are known as Trotter's triad. It indicates:","Nasopharyngeal carcinoma","Acoustic neuroma","Glomus jugulare tumour","Meniere's disease","Tumour invading the sinus of Morgagni blocks the Eustachian tube (conductive loss), involves the mandibular nerve (pain) and paralyses the levator palati. It is classic for nasopharyngeal carcinoma."],
+["ENT","Hard","On special audiometry a patient shows marked tone decay and absent recruitment. This indicates a lesion in the:","Retrocochlear pathway (VIII nerve)","Cochlea (hair cells)","Middle ear ossicular chain","Tympanic membrane","Positive tone decay with no recruitment is the pattern of retrocochlear lesions such as a vestibular schwannoma. Cochlear lesions show recruitment and little tone decay."],
+["ENT","Hard","A child with chronic ear discharge has deep retro-orbital pain, persistent otorrhoea and diplopia on lateral gaze. Which cranial nerve is involved along with trigeminal irritation in this syndrome?","Abducens nerve","Oculomotor nerve","Trochlear nerve","Facial nerve","Gradenigo's syndrome is petrous apicitis with the triad of otorrhoea, retro-orbital (V) pain and VI nerve palsy as it passes through Dorello's canal."],
+["ENT","Hard","According to Semon's law, in a progressive lesion of the recurrent laryngeal nerve, the first fibres to be affected are:","Abductors, so the cord moves to the median position","Adductors, so the cord stays abducted","Tensors of the cords","All fibres at the same time","Abductor fibres are more vulnerable. With progression the cord goes from median to paramedian and finally to the cadaveric position."],
+["ENT","Hard","Zenker's diverticulum arises through Killian's dehiscence, which lies between:","Thyropharyngeus and cricopharyngeus","Superior and middle constrictor muscles","Cricopharyngeus and the circular oesophageal fibres","Palatopharyngeus and stylopharyngeus","Killian's dehiscence is the weak gap between the oblique thyropharyngeus and transverse cricopharyngeus fibres in the posterior hypopharynx. It is a pulsion diverticulum above the cricopharyngeus."],
+
+/* ============ MICROBIOLOGY ============ */
+["Microbiology","Easy","A young man has purulent urethral discharge. A Gram stain shows intracellular Gram-negative diplococci. The organism is:","Neisseria gonorrhoeae","Neisseria meningitidis","Moraxella catarrhalis","Haemophilus ducreyi","Intracellular Gram-negative diplococci in pus from the urethra are diagnostic of gonorrhoea. Ceftriaxone is the standard treatment."],
+["Microbiology","Easy","Which medium is commonly used for primary isolation of Mycobacterium tuberculosis?","Löwenstein–Jensen medium","Loeffler's serum slope","TCBS agar","Wilson–Blair medium","LJ is an egg-based solid medium. Loeffler's is for C. diphtheriae, TCBS for Vibrio and Wilson–Blair for Salmonella Typhi."],
+["Microbiology","Easy","Koplik spots on the buccal mucosa are pathognomonic of:","Measles","Rubella","Mumps","Chickenpox","Koplik spots are small white spots on a red base opposite the molars. They appear in the prodrome of measles, before the rash."],
+["Microbiology","Easy","Human malaria is transmitted by the bite of:","Female Anopheles mosquito","Male Anopheles mosquito","Female Aedes aegypti","Female Culex mosquito","Only female Anopheles take blood meals and transmit sporozoites. Aedes transmits dengue and chikungunya, Culex transmits filariasis and Japanese encephalitis."],
+["Microbiology","Easy","The most common cause of community-acquired urinary tract infection is:","Escherichia coli","Proteus mirabilis","Klebsiella pneumoniae","Staphylococcus saprophyticus","Uropathogenic E. coli causes about 80% of community-acquired UTIs."],
+["Microbiology","Easy","The standard autoclave cycle that reliably kills bacterial spores is:","121 °C at 15 psi for 15 minutes","100 °C for 30 minutes","80 °C for 15 minutes","60 °C for 1 hour","Moist heat under pressure at 121 °C (15 lb/in²) destroys spores. Geobacillus stearothermophilus spores are the biological indicator."],
+["Microbiology","Easy","Which of the following is a live attenuated vaccine?","BCG","Salk (inactivated) polio vaccine","Recombinant hepatitis B vaccine","Vi capsular typhoid vaccine","BCG is live attenuated. IPV is inactivated, hepatitis B is a recombinant subunit vaccine and Vi is a polysaccharide vaccine."],
+["Microbiology","Medium","An unimmunised 5-year-old has a grey adherent pseudomembrane on the tonsils that bleeds on scraping, with a 'bull neck'. The responsible toxin acts by:","ADP-ribosylation of elongation factor-2","Raising cAMP by activating Gs","Cleaving SNARE proteins","Blocking release of inhibitory neurotransmitters","Diphtheria toxin inactivates EF-2, stopping host protein synthesis. Cholera toxin raises cAMP, and botulinum and tetanus toxins cleave SNARE proteins."],
+["Microbiology","Medium","An HIV-positive patient with a CD4 count of 50/µL has headache, fever and multiple ring-enhancing brain lesions. The most likely cause is:","Toxoplasma gondii","Cryptococcus neoformans","Mycobacterium avium complex","JC virus","Toxoplasmosis presents as multiple ring-enhancing lesions and is treated with pyrimethamine, sulfadiazine and folinic acid. JC virus causes non-enhancing PML."],
+["Microbiology","Medium","A rapid malaria test that detects histidine-rich protein-2 (HRP-2) is specific for:","Plasmodium falciparum","Plasmodium vivax","Plasmodium malariae","Leishmania donovani","HRP-2 is produced only by P. falciparum. pLDH-based tests can detect other species."],
+["Microbiology","Medium","A sewer worker develops fever, jaundice, renal failure and conjunctival suffusion. The gold-standard serological test is:","Microscopic agglutination test","Weil–Felix test","Paul–Bunnell test","Widal test","This is leptospirosis (Weil's disease). MAT with live leptospires is the reference serological test."],
+["Microbiology","Medium","In acute hepatitis B, during the 'window period' when HBsAg has disappeared but anti-HBs is not yet detectable, the only positive marker is:","IgM anti-HBc","HBeAg","Anti-HBe","Anti-HBs","IgM anti-HBc is the marker of recent infection in the window period."],
+["Microbiology","Medium","CSF from a 3-year-old with meningitis shows Gram-negative pleomorphic coccobacilli. On blood agar the organism grows only near streaks of Staphylococcus aureus. The organism is:","Haemophilus influenzae","Neisseria meningitidis","Listeria monocytogenes","Streptococcus agalactiae","Staphylococcus aureus releases factor V (NAD), which H. influenzae needs, giving satellitism. It also needs factor X (haemin) from blood."],
+["Microbiology","Medium","Tetanus toxin causes spastic paralysis by:","Cleaving synaptobrevin and blocking release of glycine and GABA from inhibitory interneurons","Blocking acetylcholine release at the neuromuscular junction","Inhibiting acetylcholinesterase","ADP-ribosylating elongation factor-2","Tetanospasmin travels retrogradely to the spinal cord and silences Renshaw cells, causing unopposed motor neuron firing. Botulinum toxin blocks ACh release, causing flaccid paralysis."],
+["Microbiology","Hard","Exotoxin A of which organism has the same mechanism of action as diphtheria toxin?","Pseudomonas aeruginosa","Vibrio cholerae","Shigella dysenteriae","Staphylococcus aureus","Pseudomonas exotoxin A also ADP-ribosylates EF-2. Shiga toxin cleaves 28S rRNA and cholera toxin activates Gs."],
+["Microbiology","Hard","A neonate has meningitis. CSF Gram stain shows Gram-positive short rods, and culture shows narrow beta-haemolysis with tumbling motility at 25 °C. The organism is:","Listeria monocytogenes","Corynebacterium diphtheriae","Bacillus cereus","Streptococcus agalactiae","Listeria is a motile, catalase-positive Gram-positive rod that grows in the cold. Ampicillin is added to the empirical regimen in neonates."],
+["Microbiology","Hard","A teenager develops fulminant meningoencephalitis five days after swimming in a warm freshwater pond. A wet mount of CSF shows motile trophozoites. The organism is:","Naegleria fowleri","Acanthamoeba castellanii","Entamoeba histolytica","Trypanosoma brucei","Primary amoebic meningoencephalitis follows entry through the cribriform plate. Acanthamoeba causes subacute granulomatous encephalitis and keratitis."],
+["Microbiology","Hard","In scrub typhus, the Weil–Felix reaction is positive with which Proteus antigen?","Proteus OX-K","Proteus OX-19","Proteus OX-2","Both OX-19 and OX-2","Orientia tsutsugamushi shares antigens with Proteus OX-K. Epidemic and endemic typhus react with OX-19, and spotted fevers react with OX-19 and OX-2."],
+["Microbiology","Hard","An HIV-positive patient has chronic watery diarrhoea. A modified acid-fast stain of stool shows round pink oocysts 4–6 µm in diameter. The organism is:","Cryptosporidium parvum","Cyclospora cayetanensis","Giardia lamblia","Entamoeba histolytica","Cryptosporidium oocysts are 4–6 µm and acid-fast. Cyclospora oocysts are larger (8–10 µm) and also acid-fast and auto-fluorescent."],
+["Microbiology","Hard","Which method is recommended to decontaminate instruments exposed to tissue from a patient with Creutzfeldt–Jakob disease?","Autoclave at 134 °C for at least 18 minutes, with or without 1 N NaOH","Standard autoclave at 121 °C for 15 minutes","Ethylene oxide gas sterilisation","Wiping with 70% alcohol","Prions resist ordinary sterilisation, so they need prolonged high-temperature autoclaving and/or sodium hydroxide. Formalin and alcohol fix prions rather than inactivate them."],
+
+/* ============ PSYCHIATRY ============ */
+["Psychiatry","Easy","A 25-year-old woman has sudden episodes of palpitations, sweating, breathlessness and a fear of dying that peak within 10 minutes and last about 30 minutes. For over a month she has persistently worried about another attack. The diagnosis is:","Panic disorder","Generalised anxiety disorder","Agoraphobia","Major depressive disorder","Recurrent unexpected panic attacks followed by at least one month of persistent concern or behavioural change define panic disorder."],
+["Psychiatry","Easy","A chronic alcoholic presents with confusion, ataxia and nystagmus with lateral rectus palsy. The first treatment is:","Intravenous thiamine before any glucose","Intravenous glucose","Oral folic acid","Intramuscular haloperidol","This is Wernicke's encephalopathy, caused by thiamine deficiency. Glucose given first can precipitate or worsen it."],
+["Psychiatry","Easy","Which monitoring is mandatory for patients on clozapine?","Absolute neutrophil count","Serum lithium level","Liver biopsy","Serum cortisol","Clozapine can cause agranulocytosis, so ANC is checked weekly at first and then at longer intervals."],
+["Psychiatry","Easy","Which of the following is a Schneiderian first-rank symptom of schizophrenia?","Thought insertion","Poverty of speech","Anhedonia","Avolition","First-rank symptoms include thought insertion, withdrawal and broadcasting, passivity, somatic passivity, delusional perception and running-commentary voices. Poverty of speech and avolition are negative symptoms."],
+["Psychiatry","Easy","Which of the following is a recognised behavioural technique for premature ejaculation?","Squeeze technique","Vaginal dilators","Exposure and response prevention","Aversion therapy","The squeeze technique of Masters and Johnson (and the Semans stop–start method) trains ejaculatory control. Vaginal dilators are used for vaginismus."],
+["Psychiatry","Easy","A common long-term renal adverse effect of lithium is:","Nephrogenic diabetes insipidus","Renal artery stenosis","Hyperkalaemia from type 4 RTA","Renal stones","Lithium impairs the action of ADH on the collecting duct, causing polyuria and polydipsia."],
+["Psychiatry","Easy","The specific antidote for benzodiazepine overdose is:","Flumazenil","Naloxone","Atropine","Physostigmine","Flumazenil is a competitive GABA-A benzodiazepine-site antagonist. It can precipitate seizures in dependent patients."],
+["Psychiatry","Medium","A patient started on haloperidol develops fever of 40 °C, lead-pipe rigidity, altered sensorium and CPK of 12,000 IU/L. Along with stopping the antipsychotic, the most appropriate drug is:","Dantrolene (or bromocriptine)","Cyproheptadine","Benztropine alone","Lorazepam alone","This is neuroleptic malignant syndrome. Supportive care with cooling and fluids is key, and dantrolene or bromocriptine are used for severe rigidity. Cyproheptadine is for serotonin syndrome."],
+["Psychiatry","Medium","A chronic alcoholic has severe anterograde amnesia with confabulation and otherwise relatively preserved cognition. The lesion most associated with this is in:","Mammillary bodies and dorsomedial thalamic nucleus","Caudate nucleus","Frontal pole","Occipital cortex","Korsakoff syndrome follows Wernicke's encephalopathy, with damage to the diencephalic memory circuit."],
+["Psychiatry","Medium","Three days after stopping alcohol a man has coarse tremors, lilliputian visual hallucinations and autonomic hyperactivity. The drug of choice is:","Benzodiazepine (lorazepam or diazepam)","Haloperidol","Phenytoin","Propranolol","This is delirium tremens. Benzodiazepines treat withdrawal and prevent seizures. Antipsychotics lower the seizure threshold."],
+["Psychiatry","Medium","First-line pharmacotherapy for obsessive-compulsive disorder is:","An SSRI (e.g., fluoxetine, fluvoxamine, sertraline)","Benzodiazepines","Propranolol","Buspirone","SSRIs at high doses, together with exposure and response prevention therapy, are the first-line treatment."],
+["Psychiatry","Medium","Disulfiram maintains abstinence from alcohol by inhibiting:","Aldehyde dehydrogenase","Alcohol dehydrogenase","Mu-opioid receptors","NMDA receptors","Disulfiram blocks aldehyde dehydrogenase, so acetaldehyde accumulates, causing flushing, palpitations and vomiting after drinking. Naltrexone blocks opioid receptors and acamprosate modulates NMDA."],
+["Psychiatry","Medium","A severely malnourished patient with anorexia nervosa develops weakness, arrhythmia and cardiac failure within days of aggressive refeeding. The key electrolyte disturbance is:","Hypophosphataemia","Hypernatraemia","Hypercalcaemia","Hypermagnesaemia","Refeeding syndrome results from insulin-driven shift of phosphate (and K, Mg) into cells."],
+["Psychiatry","Medium","The minimum duration of persistently depressed mood or anhedonia required for diagnosing a major depressive episode is:","2 weeks","1 week","4 weeks","6 months","Both ICD-10 and DSM-5 require at least two weeks. Dysthymia requires two years."],
+["Psychiatry","Hard","A man insists that his wife has been replaced by an identical impostor. This delusional misidentification is called:","Capgras syndrome","Fregoli syndrome","Cotard syndrome","De Clérambault syndrome","In Capgras, a familiar person is believed to be replaced by a double. In Fregoli, a stranger is believed to be a familiar person in disguise."],
+["Psychiatry","Hard","A woman firmly believes a famous surgeon she has never met is secretly in love with her. This is:","Erotomania (De Clérambault syndrome)","Othello syndrome","Folie à deux","Capgras syndrome","Erotomania is a delusion of being loved, usually by someone of higher status. Othello syndrome is delusional jealousy."],
+["Psychiatry","Hard","Which drug class is approved for the treatment of tardive dyskinesia?","VMAT2 inhibitors (valbenazine, deutetrabenazine)","Anticholinergics (benzhexol)","Higher dose of the typical antipsychotic","Beta-blockers","VMAT2 inhibitors reduce presynaptic dopamine release. Anticholinergics can worsen TD."],
+["Psychiatry","Hard","A woman on risperidone develops galactorrhoea and amenorrhoea from hyperprolactinaemia. The best alternative antipsychotic is:","Aripiprazole","Haloperidol","Amisulpride","Sulpiride","Aripiprazole is a D2 partial agonist and is prolactin-sparing. Risperidone, amisulpride, sulpiride and haloperidol raise prolactin."],
+["Psychiatry","Hard","Bupropion is contraindicated in patients with:","Seizure disorder or an eating disorder","Nicotine dependence","SSRI-induced sexual dysfunction","Seasonal affective disorder","Bupropion lowers the seizure threshold, a risk raised in bulimia and anorexia nervosa. It is used for smoking cessation and has little sexual side effect."],
+["Psychiatry","Hard","A patient on sertraline is given tramadol and develops agitation, diarrhoea, hyperreflexia, inducible clonus and fever. The antidote is:","Cyproheptadine","Dantrolene","Bromocriptine","Flumazenil","This is serotonin syndrome. Cyproheptadine, a 5-HT2A antagonist, is given with benzodiazepines and supportive care. Clonus and hyperreflexia distinguish it from NMS."]
+];
+
+/* Pattern: 5 timed sections, +4 / -1, time = 210 min per 180 questions (full paper: 60 Qs = 70 min = 5 x 14 min) */
+const MODES=[
+ {em:"🏆",name:"Full Paper",q:60,lv:null,desc:"60 questions · ENT + Microbiology + Psychiatry · Easy, Medium & Hard mixed"},
+ {em:"⚡",name:"Half Paper",q:30,lv:null,desc:"30 balanced questions for a quicker sitting"},
+ {em:"🌱",name:"Warm-up",q:20,lv:"Easy",desc:"20 easy questions to build confidence"},
+ {em:"🔥",name:"Boss Level",q:15,lv:"Hard",desc:"15 hard questions for rank hunters"}
+];
+const QUOTES=[
+ "Every question you solve today is a patient you'll save tomorrow. 🩺",
+ "Doctors aren't born. They are built, one MCQ at a time. 💪",
+ "Your future MD seat is watching. Make it proud. 🌟",
+ "Hard work beats talent when talent doesn't work hard. 🔥",
+ "Don't stop when you're tired. Stop when you're done. 🏁",
+ "The expert was once a beginner who refused to quit. 🚀",
+ "Believe you can, and you're halfway to your rank. 🎯"
+];
+const TOASTS=["Great start! Keep going 🚀","You're on fire! 🔥","Brilliant focus! 🧠","Halfway heroes never quit! 💪","Almost there, doctor! 🩺","Stay calm, stay sharp ✨"];
+const COLORS=["#7c3aed","#ec4899","#f59e0b","#06b6d4","#16a34a","#ef4444"];
+const $=id=>document.getElementById(id);
+
+/* ===== SOUND (synthesised with Web Audio, no files needed) ===== */
+const SND=(()=>{
+ let ctx=null,on=true;
+ try{on=localStorage.getItem("snd")!=="0"}catch(e){}
+ const c=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx};
+ const tone=(f,t=0,d=.12,type="sine",v=.12,f2)=>{
+  const x=c(),o=x.createOscillator(),g=x.createGain(),s=x.currentTime+t;
+  o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
+  g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+  o.connect(g);g.connect(x.destination);o.start(s);o.stop(s+d+.03)};
+ const safe=fn=>(...a)=>{if(!on)return;try{fn(...a)}catch(e){}};
+ const N={C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5,E6:1318.5};
+ return{
+  isOn:()=>on,
+  toggle(){on=!on;try{localStorage.setItem("snd",on?"1":"0")}catch(e){}if(on)this.pick();return on},
+  click:safe(()=>tone(660,0,.07,"triangle",.09,440)),
+  pick:safe(()=>{tone(520,0,.09,"sine",.12);tone(780,.07,.14,"sine",.12)}),
+  next:safe(()=>tone(280,0,.16,"triangle",.1,620)),
+  prev:safe(()=>tone(620,0,.16,"triangle",.1,280)),
+  mark:safe(()=>{tone(440,0,.1,"square",.05);tone(660,.09,.16,"square",.05)}),
+  clear:safe(()=>tone(520,0,.14,"sawtooth",.05,200)),
+  start:safe(()=>[N.C5,N.E5,N.G5].forEach((f,i)=>tone(f,i*.08,.18,"triangle",.12))),
+  submit:safe(()=>{tone(392,0,.12,"sine",.14);tone(523,.1,.22,"sine",.14)}),
+  tick:safe(()=>tone(900,0,.05,"square",.05)),
+  section:safe(()=>[N.C5,N.E5,N.G5,N.C6].forEach((f,i)=>tone(f,i*.09,.22,"sine",.13))),
+  fanfare:safe(win=>{
+   const seq=win?[N.C5,N.E5,N.G5,N.C6,N.G5,N.C6,N.E6]:[N.E5,N.G5,N.C6];
+   seq.forEach((f,i)=>{tone(f,i*.12,.3,"triangle",.14);if(win)tone(f/2,i*.12,.3,"sine",.06)})})
+ }})();
+const SMAP={saveNext:"next",markNext:"mark",prev:"prev",clear:"clear",mok:"submit",beginBtn:"start",startBtn:"start"};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,.palette .qb");if(!b)return;
+ if(b.id==="mute")return;
+ if(b.classList.contains("opt"))SND.pick();
+ else if(b.classList.contains("qb"))SND.click();
+ else SND[SMAP[b.id]||"click"]()});
+$("mute").textContent=SND.isOn()?"🔊":"🔇";
+$("mute").onclick=()=>{$("mute").textContent=SND.toggle()?"🔊":"🔇"};
+let mode=MODES[0],name="",Q=[],S=[],cur=0,left=0,tick=null,total=0,toastN=0,sec=0,per=1,elapsed=0;
+
+let showT=null;
+function show(id){
+ clearTimeout(showT);
+ const nw=$(id),olds=[...document.querySelectorAll(".screen.on")].filter(s=>s!==nw);
+ const swap=()=>{document.querySelectorAll(".screen").forEach(s=>{s.classList.remove("leave");s.classList.toggle("on",s===nw)});window.scrollTo(0,0)};
+ if(!olds.length||matchMedia("(prefers-reduced-motion:reduce)").matches){swap();return}
+ olds.forEach(s=>s.classList.add("leave"));showT=setTimeout(swap,230)}
+function flip(d){const q=document.querySelector(".qcard");if(!q)return;q.classList.remove("nx","pv");void q.offsetWidth;q.classList.add(d>=0?"nx":"pv")}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return [h,m,s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+function secsFor(n){return Math.round(n*210*60/180)}
+function minsFor(n){return Math.round(secsFor(n)/60)}
+function pool(m){return BANK.filter(r=>!m.lv||r[1]===m.lv)}
+function usable(m){return Math.floor(Math.min(m.q,pool(m).length)/5)*5}
+let fSt="all",fSub="all";
+
+/* HOME */
+let qi=0;function rot(){const e=$("quote");e.style.opacity=0;setTimeout(()=>{e.textContent=QUOTES[qi++%QUOTES.length];e.style.opacity=1},400)}
+rot();setInterval(rot,5000);
+function drawModes(){
+ $("modes").innerHTML="";
+ MODES.forEach(m=>{
+  const d=document.createElement("button");d.className="mode"+(m===mode?" sel":"");
+  const lock=usable(m)<5;
+  d.innerHTML=`<div class="em">${m.em}</div><h3>${m.name}</h3><p>${m.desc}</p><p style="margin-top:8px"><b>${lock?"Locked":usable(m)+" Qs · "+minsFor(usable(m))+" min"}</b></p>`;
+  if(lock){d.style.opacity=.55;d.title="Add more questions to BANK to unlock"}
+  else d.onclick=()=>{mode=m;drawModes()};
+  $("modes").appendChild(d)});
+}
+drawModes();
+$("startBtn").onclick=()=>{
+ name=$("cname").value.trim();
+ if(!name){$("cname").focus();$("cname").style.borderColor="#ef4444";return}
+ total=usable(mode);
+ $("iDur").textContent=minsFor(total)+" minutes";
+ $("iSec").textContent=(secsFor(total)/5/60).toFixed(1).replace(".0","")+" minutes";
+ $("iQ").textContent=total;$("icand").textContent="👤 "+name;
+ show("instr")};
+$("agree").onchange=e=>$("beginBtn").disabled=!e.target.checked;
+$("backBtn").onclick=()=>show("home");
+
+/* TEST */
+$("beginBtn").onclick=()=>{
+ per=total/5;
+ /* balanced pick across difficulty levels, then shuffle inside every section */
+ const lists=Object.values(pool(mode).reduce((o,r)=>((o[r[1]]=o[r[1]]||[]).push(r),o),{})).map(shuffle);
+ const mix=[];
+ for(let i=0;mix.length<total;i++)lists.forEach(l=>{if(i<l.length&&mix.length<total)mix.push(l[i])});
+ let rows=[];for(let i=0;i<total;i+=per)rows=rows.concat(shuffle(mix.slice(i,i+per)));
+ Q=rows.map(r=>{
+  const opts=shuffle([r[3],r[4],r[5],r[6]]);
+  return{sub:r[0],lv:r[1],q:r[2],opts,ans:opts.indexOf(r[3]),ex:r[7]}});
+ S=Q.map(()=>({v:0,a:null,m:0}));cur=0;toastN=0;
+ sec=0;elapsed=0;left=secsFor(total)/5;
+ $("tcand").textContent=name;$("sname").textContent=name;$("av").textContent=name[0].toUpperCase();
+ show("test");S[0].v=1;render();
+ clearInterval(tick);tick=setInterval(()=>{left--;elapsed++;paintTimer();if(left>0&&left<=10)SND.tick();if(left<=0)nextSection()},1000);paintTimer();
+};
+function paintTimer(){const t=$("timer");t.textContent=fmt(Math.max(left,0));t.classList.toggle("low",left<=300&&secsFor(total)/5>600||left<=30)}
+function stat(i){const s=S[i];
+ if(!s.v)return"nv";
+ if(s.m&&s.a!==null)return"am";
+ if(s.m)return"mk";
+ if(s.a!==null)return"an";
+ return"na"}
+function render(){
+ const q=Q[cur],s=S[cur];
+ $("qnum").textContent=`Question ${cur+1} of ${Q.length}`;
+ $("qsub").textContent=q.sub;$("qtext").textContent=q.q;
+ $("opts").innerHTML="";
+ q.opts.forEach((o,i)=>{
+  const b=document.createElement("button");b.className="opt"+(s.a===i?" pick":"");
+  b.innerHTML=`<span class="l">${"ABCD"[i]}</span><span></span>`;b.lastChild.textContent=o;
+  b.onclick=()=>{s.a=i;render()};$("opts").appendChild(b)});
+ $("prev").disabled=cur===sec*per;
+ $("saveNext").textContent=cur===sec*per+per-1?"Save":"Save & Next →";
+ $("submitBtn").textContent=sec===4?"Submit Test":"Submit Section "+(sec+1);
+ $("secbar").innerHTML=[0,1,2,3,4].map(i=>`<span class="sc ${i<sec?"done":i===sec?"act":""}">${i<sec?"✓ ":i>sec?"🔒 ":""}Section ${i+1}</span>`).join("");
+ palette()}
+function palette(){
+ const p=$("palette");p.innerHTML="";
+ const a=sec*per,z=a+per;
+ for(let i=a;i<z;i++){const b=document.createElement("div");b.className="qb "+stat(i)+(i===cur?" cur":"");b.textContent=i+1;
+  b.onclick=()=>go(i);p.appendChild(b)}
+ const c={nv:0,na:0,an:0,mk:0,am:0};for(let i=a;i<z;i++)c[stat(i)]++;
+ $("counts").innerHTML=`<div><span class="qb an">${c.an}</span>Answered</div><div><span class="qb na">${c.na}</span>Not Answered</div><div><span class="qb nv">${c.nv}</span>Not Visited</div><div><span class="qb mk">${c.mk}</span>Marked</div><div style="grid-column:span 2"><span class="qb am">${c.am}</span>Answered &amp; Marked</div>`;
+ const done=S.filter(s=>s.a!==null).length;
+ $("prog").style.width=(done/Q.length*100)+"%"}
+function go(i){const o=cur;cur=Math.max(sec*per,Math.min(sec*per+per-1,i));S[cur].v=1;render();if(cur!==o)flip(cur>o?1:-1)}
+function nextSection(){
+ if(sec>=4){finish();return}
+ sec++;left=secsFor(total)/5;cur=sec*per;S[cur].v=1;
+ toast(`Section ${sec+1} started. Fresh timer, fresh energy! ⚡`);SND.section();paintTimer();render();flip(1);window.scrollTo(0,0)}
+function cheer(){
+ const done=S.filter(s=>s.a!==null).length;
+ if(done&&done%5===0&&done!==toastN){toastN=done;toast(TOASTS[(done/5-1)%TOASTS.length]+` (${done} done)`)}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+$("saveNext").onclick=()=>{S[cur].m=0;cheer();go(cur+1)};
+$("markNext").onclick=()=>{S[cur].m=1;cheer();go(cur+1)};
+$("clear").onclick=()=>{S[cur].a=null;render()};
+$("prev").onclick=()=>go(cur-1);
+document.addEventListener("keydown",e=>{
+ if(!$("test").classList.contains("on")||$("modal").classList.contains("on"))return;
+ const k=e.key.toLowerCase();let i="abcd".indexOf(k);if(i<0)i="1234".indexOf(k);
+ if(k.length===1&&i>=0){S[cur].a=i;SND.pick();render()}
+ else if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
+
+/* SUBMIT SECTION / TEST */
+function counts(){const s=S.slice(sec*per,sec*per+per);return{an:s.filter(s=>s.a!==null).length,na:s.filter(s=>s.a===null).length,mk:s.filter(s=>s.m).length}}
+$("submitBtn").onclick=()=>{
+ const c=counts();
+ $("mtitle").textContent=sec===4?"Submit your test?":`Submit Section ${sec+1}?`;
+ $("sumgrid").innerHTML=`<div><b>${per}</b>In this section</div><div><b style="color:#16a34a">${c.an}</b>Answered</div><div><b style="color:#ef4444">${c.na}</b>Not answered</div><div><b style="color:#7e3fb8">${c.mk}</b>Marked for review</div>`;
+ $("sumwarn").textContent=`Time left in this section: ${fmt(left)}. You cannot return to it after submitting.`;
+ $("modal").classList.add("on")};
+$("mcancel").onclick=()=>$("modal").classList.remove("on");
+$("mok").onclick=()=>{$("modal").classList.remove("on");nextSection()};
+
+/* RESULT */
+function finish(){
+ clearInterval(tick);$("modal").classList.remove("on");
+ let c=0,w=0,u=0;const sub={};const lv={Easy:{c:0,t:0},Medium:{c:0,t:0},Hard:{c:0,t:0}};
+ Q.forEach((q,i)=>{const a=S[i].a;const r=sub[q.sub]=sub[q.sub]||{c:0,t:0};const L=lv[q.lv];r.t++;L.t++;
+  if(a===null)u++;else if(a===q.ans){c++;r.c++;L.c++}else w++});
+ const score=c*4-w,max=Q.length*4,pct=Math.max(0,score)/max*100,acc=c+w?Math.round(c/(c+w)*100):0;
+ show("result");
+ const tier=pct>=80?["🏆","Outstanding, future topper!","You're performing at rank-holder level. Keep this momentum and the seat is yours!"]:
+  pct>=60?["🌟","Excellent work!","Strong score. Revise the red topics below and you'll be unstoppable."]:
+  pct>=40?["💪","Good effort, keep climbing!","You're building a solid base. Every mistake here is a mark you'll win in the real exam."]:
+  ["🌱","Every expert started here!","This is your starting line, not your limit. Review the explanations, then try again, you'll surprise yourself."];
+ $("rEmoji").textContent=tier[0];$("rTitle").textContent=`${name}, ${tier[1]}`;
+ $("rScore").textContent=score;$("rOf").textContent=`out of ${max}`;
+ $("ring").style.setProperty("--p","0");requestAnimationFrame(()=>setTimeout(()=>$("ring").style.setProperty("--p",Math.max(0,Math.min(100,pct))),150));$("rMsg").textContent=tier[2];
+ $("rcards").innerHTML=[["✅",c,"Correct (+"+c*4+")"],["❌",w,"Wrong (−"+w+")"],["⭕",u,"Unanswered"],["🎯",acc+"%","Accuracy"],["⏱️",fmt(elapsed),"Time used"]]
+  .map(x=>`<div class="rc"><div style="font-size:26px">${x[0]}</div><b>${x[1]}</b>${x[2]}</div>`).join("");
+ $("subj").innerHTML="";
+ Object.entries(sub).sort((a,b)=>b[1].c/b[1].t-a[1].c/a[1].t).forEach(([k,v],i)=>{
+  const p=Math.round(v.c/v.t*100);
+  $("subj").insertAdjacentHTML("beforeend",`<div class="bar"><span>${k}</span><div class="tr"><i data-w="${p}" style="background:${COLORS[i%6]}"></i></div><span style="width:60px;text-align:right">${v.c}/${v.t}</span></div>`)});
+ const LC={Easy:"#16a34a",Medium:"#f59e0b",Hard:"#ef4444"};
+ $("lvl").innerHTML=Object.entries(lv).filter(([,v])=>v.t).map(([k,v])=>`<div class="bar"><span>${k}</span><div class="tr"><i data-w="${Math.round(v.c/v.t*100)}" style="background:${LC[k]}"></i></div><span style="width:60px;text-align:right">${v.c}/${v.t}</span></div>`).join("");
+ const ws=Object.entries(sub).sort((a,b)=>a[1].c/a[1].t-b[1].c/b[1].t)[0];
+ $("insight").textContent=Object.keys(sub).length>1?`🎯 Your next focus: ${ws[0]} (${ws[1].c}/${ws[1].t} correct). Open the review below and read every explanation.`:"";
+ setTimeout(()=>document.querySelectorAll("#subj i,#lvl i").forEach(i=>i.style.width=i.dataset.w+"%"),100);
+ fSt="all";fSub="all";filters();reviewList();
+ setTimeout(()=>SND.fanfare(pct>=40),300);
+ if(pct>=40)confetti();
+}
+function filters(){
+ const mk=(box,label,on,fn)=>{const b=document.createElement("button");b.textContent=label;if(on)b.className="on";b.onclick=fn;$(box).appendChild(b)};
+ $("filters").innerHTML="";$("filters2").innerHTML="";
+ [["all","All"],["w","Wrong"],["u","Unanswered"],["c","Correct"]].forEach(([k,l])=>mk("filters",l,k===fSt,()=>{fSt=k;filters();reviewList()}));
+ ["all",...new Set(Q.map(q=>q.sub))].forEach(k=>mk("filters2",k==="all"?"All subjects":k,k===fSub,()=>{fSub=k;filters();reviewList()}))}
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function reviewList(){
+ $("review").innerHTML=Q.map((q,i)=>{
+  const a=S[i].a,st=a===null?"u":a===q.ans?"c":"w";
+  if((fSt!=="all"&&fSt!==st)||(fSub!=="all"&&fSub!==q.sub))return"";
+  const verdict=st==="c"?"✅ Correct (+4)":st==="w"?"❌ Wrong (−1)":"⭕ Not answered (0)";
+  const opts=q.opts.map((o,j)=>`<div class="ro ${j===q.ans?"right":j===a?"wrong":""}"><span class="l">${"ABCD"[j]}</span><span>${esc(o)}${j===q.ans?" <b>✓ Correct answer</b>":""}${j===a&&j!==q.ans?" <b>✗ Your answer</b>":""}${j===a&&j===q.ans?" <i>(your answer)</i>":""}</span></div>`).join("");
+  return`<div class="rv ${st}"><b>Q${i+1}. <span class="tag">${esc(q.sub)}</span> <span class="tag lv-${q.lv}">${q.lv}</span> <span style="float:right">${verdict}</span></b><p>${esc(q.q)}</p>${opts}<div class="ex">💡 <b>Explanation:</b> ${esc(q.ex)}</div></div>`}).join("")||"<p>Nothing here. 🎉</p>"}
+
+/* CONFETTI */
+function confetti(){
+ const cv=$("confetti"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ const P=Array.from({length:180},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,r:4+Math.random()*7,c:COLORS[Math.floor(Math.random()*6)],vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6}));
+ let f=0;(function d(){x.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.a+=.05);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});
+  if(++f<260)requestAnimationFrame(d);else x.clearRect(0,0,cv.width,cv.height)})()}
+</script>
+</body>
+</html>
